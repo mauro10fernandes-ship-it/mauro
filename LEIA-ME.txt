@@ -1,0 +1,29 @@
+CARTÃO DIGITAL — MAURO FERNANDES
+================================
+
+COMO PUBLICAR
+Descompacte o zip e suba TODOS os arquivos e a pasta assets juntos,
+na mesma estrutura, para uma hospedagem HTTPS (por exemplo, GitHub Pages).
+Não separe o index.html da pasta assets.
+
+ARQUIVOS
+- index.html .................. o cartão (holograma)
+- contact.vcf ................. contato para salvar no celular
+- manifest.webmanifest ........ instalação como app
+- sw.js ....................... funcionamento offline / instalação
+- assets/mauro.png ............ sua foto recortada
+- assets/icon-192.png ......... ícone do app
+- assets/icon-512.png ......... ícone do app
+- assets/apple-touch-icon.png . ícone do iPhone
+- qr-whatsapp-temporario.png .. QR Code TEMPORÁRIO (ver abaixo)
+
+QR CODE — IMPORTANTE
+O QR Code incluído aponta, por enquanto, para o seu WhatsApp
+(https://wa.me/5561984133178). Depois de publicar o cartão, me mande
+o endereço do cartão publicado que eu gero um QR Code novo apontando
+para o cartão em si. Aí é esse QR novo que você imprime e compartilha.
+
+FACEBOOK
+O ícone do Facebook aponta para facebook.com/maurofernandesbatista.
+Confirme se abre o seu perfil; se não abrir, me mande o endereço certo
+do seu perfil que eu corrijo.

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mauro Fernandes · Catálogos que vendem no WhatsApp</title>
+<meta name="description" content="Cartão digital de Mauro Fernandes. Crio catálogos e sites que vendem pelo WhatsApp.">
+<meta name="theme-color" content="#041216">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 38%, rgba(0,180,200,.20), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 8% 85%, rgba(190,130,40,.20), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 95% 80%, rgba(190,130,40,.16), transparent 65%),
+    radial-gradient(ellipse 120% 90% at 50% 45%, #0a2e36 0%, #05181d 55%, #02090c 100%);
+  color:#fff;height:100dvh;position:relative;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 105% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.65) 100%);}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));z-index:2}
+header{text-align:center;z-index:5;max-width:100%}
+.tagline{font-size:clamp(10px,3.1vw,15px);font-weight:700;letter-spacing:.32em;text-indent:.32em;
+  color:#8ff3ff;text-shadow:0 0 12px rgba(0,220,255,.8);white-space:nowrap}
+h1{font-size:clamp(30px,9.5vw,58px);font-weight:900;letter-spacing:.04em;line-height:1.05;white-space:nowrap;
+  text-shadow:0 0 18px rgba(0,220,255,.55),0 0 46px rgba(0,180,220,.35)}
+.stage{flex:1;width:100%;max-width:560px;position:relative;min-height:0;touch-action:pan-y;cursor:grab}
+.stage:active{cursor:grabbing}
+.beam{position:absolute;left:50%;top:-4%;width:min(88%,430px);height:96%;transform:translateX(-50%);
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
+  background:linear-gradient(to bottom,rgba(160,255,240,.30),rgba(90,230,225,.13) 45%,rgba(60,220,230,.05) 80%,transparent);
+  filter:blur(6px);pointer-events:none}
+.particle{position:absolute;border-radius:50%;background:#cffff4;box-shadow:0 0 8px 2px rgba(120,255,235,.8);
+  pointer-events:none;animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-46vh);opacity:0}}
+.holo-wrap{position:absolute;left:50%;bottom:9%;width:min(86%,400px);transform:translateX(-50%);
+  perspective:900px;pointer-events:none}
+.holo{position:relative;transform-style:preserve-3d;will-change:transform;
+  animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.holo img{display:block;width:100%;height:auto;
+  filter:brightness(1.06) saturate(.82) hue-rotate(-8deg)
+    drop-shadow(0 0 3px rgba(140,255,245,.95)) drop-shadow(0 0 16px rgba(0,220,235,.65))
+    drop-shadow(0 0 44px rgba(0,190,220,.4));
+  opacity:.96;
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);
+          mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);
+  animation:flicker 7s linear infinite}
+@keyframes flicker{0%,100%{opacity:.96}92%{opacity:.96}93%{opacity:.78}94%{opacity:.96}96%{opacity:.85}97%{opacity:.96}}
+.scanlines{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(140,255,245,.14) 3px 4px);
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);
+          mask-image:linear-gradient(to bottom,#000 78%,transparent 99%)}
+.sweep{position:absolute;left:0;right:0;height:16%;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(to bottom,transparent,rgba(170,255,248,.35),transparent);
+  animation:sweep 4.2s ease-in-out infinite}
+@keyframes sweep{0%{top:-16%}55%,100%{top:104%}}
+.platform{position:absolute;left:50%;bottom:4.5%;width:min(92%,460px);aspect-ratio:3.4/1;
+  transform:translateX(-50%);pointer-events:none}
+.platform .ring{position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(110,245,240,.85);
+  box-shadow:0 0 18px rgba(0,225,240,.75),inset 0 0 26px rgba(0,225,240,.5);
+  animation:pulse 3.2s ease-in-out infinite}
+.platform .ring.r2{inset:14% 9%;border-color:rgba(110,245,240,.55);animation-delay:.5s}
+.platform .ring.r3{inset:30% 20%;border-color:rgba(160,255,248,.8);animation-delay:1s}
+.platform .disc{position:absolute;inset:38% 30%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(220,255,252,.95),rgba(90,235,240,.55) 55%,transparent 75%);
+  filter:blur(3px)}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+.socials{position:absolute;top:34%;z-index:6;display:flex;flex-direction:column;gap:16px}
+.socials.left{left:max(2px,calc(50% - 268px))}
+.socials.right{right:max(2px,calc(50% - 268px))}
+.socials a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(4,20,26,.72);text-decoration:none;backdrop-filter:blur(4px);
+  transition:transform .18s ease}
+.socials a:active{transform:scale(.92)}
+.socials svg{width:27px;height:27px;fill:#fff}
+.s-wa{border:2px solid #25d366;box-shadow:0 0 14px rgba(37,211,102,.65)}
+.s-ig{border:2px solid #e1306c;box-shadow:0 0 14px rgba(225,48,108,.65)}
+.s-fb{border:2px solid #1877f2;box-shadow:0 0 14px rgba(24,119,242,.65)}
+.controls{z-index:6;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(3,16,21,.72);
+  border:1px solid rgba(120,240,240,.35);color:#c9fbff;border-radius:999px;
+  padding:7px 16px;font-size:12px;font-weight:700;letter-spacing:.14em}
+button.pill{cursor:pointer;font-family:inherit}
+#listenBtn{letter-spacing:.02em;font-size:14px;padding:10px 20px;color:#fff}
+.buttons{display:flex;gap:12px;width:100%}
+.buttons a{flex:1;text-align:center;text-decoration:none;border-radius:16px;
+  padding:17px 10px;font-size:clamp(15px,4.4vw,18px);font-weight:800}
+.btn-save{background:linear-gradient(180deg,#ffd94d,#f5b921);color:#141414;
+  box-shadow:0 6px 24px rgba(245,185,33,.4)}
+.btn-wa{background:rgba(4,24,30,.72);color:#fff;border:2px solid rgba(80,235,240,.85);
+  box-shadow:0 0 16px rgba(0,220,235,.35)}
+#installBtn{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:8;
+  background:rgba(3,16,21,.72);border:1px solid rgba(120,240,240,.45);color:#c9fbff;
+  border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+#installPanel{position:absolute;inset:auto 16px 110px 16px;z-index:9;max-width:480px;margin:auto;
+  background:rgba(4,22,28,.96);border:1px solid rgba(120,240,240,.5);border-radius:18px;
+  padding:20px;color:#eaffff;font-size:15px;line-height:1.55;display:none}
+#installPanel h2{font-size:17px;margin-bottom:8px}
+#installPanel button{margin-top:14px;background:#f5b921;color:#141414;border:0;border-radius:12px;
+  padding:11px 22px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+@media (prefers-reduced-motion:reduce){
+  .holo img{animation:none}
+  .sweep{display:none}
+  .particle{animation-duration:26s}
+}
+</style>
+</head>
+<body>
+<button id="installBtn" type="button">Instalar o app</button>
+<div class="scene">
+  <header>
+    <div class="tagline">CATÁLOGOS QUE VENDEM NO WHATSAPP</div>
+    <h1>MAURO FERNANDES</h1>
+  </header>
+
+  <div class="stage" id="stage" aria-label="Holograma de Mauro Fernandes. Arraste para girar.">
+    <div class="beam"></div>
+    <div class="holo-wrap"><div class="holo" id="holo">
+      <img src="assets/mauro.png" alt="Mauro Fernandes">
+      <div class="scanlines"></div><div class="sweep"></div>
+    </div></div>
+    <div class="platform"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="disc"></div></div>
+    <nav class="socials left" aria-label="Redes sociais">
+      <a class="s-wa" href="https://wa.me/5561984133178" target="_blank" rel="noopener" aria-label="WhatsApp (61) 98413-3178">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.7 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+      </a>
+      <a class="s-ig" href="https://www.instagram.com/maurofernandesbatista/" target="_blank" rel="noopener" aria-label="Instagram @maurofernandesbatista">
+        <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.26.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.26-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+      </a>
+    </nav>
+    <nav class="socials right" aria-label="Facebook">
+      <a class="s-fb" href="https://www.facebook.com/maurofernandesbatista" target="_blank" rel="noopener" aria-label="Facebook Mauro Fernandes Batista">
+        <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+      </a>
+    </nav>
+  </div>
+
+  <div class="controls">
+    <div class="pill">↔&nbsp; ARRASTE PARA GIRAR</div>
+    <button class="pill" id="listenBtn" type="button">🔊 Toque para me ouvir</button>
+    <div class="buttons">
+      <a class="btn-save" href="contact.vcf" download>Salvar contato</a>
+      <a class="btn-wa" href="https://wa.me/5561984133178" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<div id="installPanel" role="dialog" aria-label="Como instalar o app">
+  <h2>Instalar o app</h2>
+  <p id="installText"></p>
+  <button type="button" id="installClose">Entendi</button>
+</div>
+
+<script>
+// Partículas dentro do feixe
+(function(){
+  var stage=document.getElementById('stage');
+  for(var i=0;i<26;i++){
+    var p=document.createElement('div');p.className='particle';
+    var s=2+Math.random()*3.5;
+    p.style.width=p.style.height=s+'px';
+    p.style.left=(30+Math.random()*40)+'%';
+    p.style.bottom=(8+Math.random()*30)+'%';
+    p.style.animationDuration=(4+Math.random()*6)+'s';
+    p.style.animationDelay=(-Math.random()*8)+'s';
+    stage.appendChild(p);
+  }
+})();
+// Girar arrastando
+(function(){
+  var stage=document.getElementById('stage'),holo=document.getElementById('holo');
+  var angle=0,startX=null,startAngle=0,raf=null;
+  function render(){holo.style.transform='rotateY('+angle+'deg)';}
+  function settle(){
+    cancelAnimationFrame(raf);
+    var target=Math.round(angle/360)*360;
+    (function step(){
+      angle+=(target-angle)*0.12;
+      if(Math.abs(target-angle)<0.4){angle=target%360;render();return;}
+      render();raf=requestAnimationFrame(step);
+    })();
+  }
+  stage.addEventListener('pointerdown',function(e){
+    if(e.target.closest('a'))return;
+    startX=e.clientX;startAngle=angle;cancelAnimationFrame(raf);
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(startX===null)return;
+    angle=startAngle+(e.clientX-startX)*0.55;render();
+  });
+  function end(){if(startX!==null){startX=null;settle();}}
+  stage.addEventListener('pointerup',end);
+  stage.addEventListener('pointercancel',end);
+})();
+// Apresentação falada
+document.getElementById('listenBtn').addEventListener('click',function(){
+  var btn=this;
+  try{
+    var u=new SpeechSynthesisUtterance('Olá, eu sou o Mauro Fernandes. Crio catálogos e sites que vendem pelo WhatsApp. Toque em Salvar contato e vamos conversar.');
+    u.lang='pt-BR';u.rate=0.98;
+    var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('pt')===0;});
+    if(vs.length)u.voice=vs[0];
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){}
+  btn.style.display='none';
+});
+// Instalador do app
+(function(){
+  var btn=document.getElementById('installBtn'),panel=document.getElementById('installPanel'),
+      text=document.getElementById('installText'),deferred=null;
+  if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){btn.style.display='none';}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+  window.addEventListener('appinstalled',function(){btn.style.display='none';panel.style.display='none';});
+  btn.addEventListener('click',function(){
+    if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});return;}
+    var ua=navigator.userAgent;
+    if(/iphone|ipad|ipod/i.test(ua)){
+      text.textContent='No iPhone: toque no botão Compartilhar do Safari e depois em "Adicionar à Tela de Início". O cartão vira um atalho como um app.';
+    }else if(/samsungbrowser/i.test(ua)){
+      text.textContent='No Samsung Internet: toque no menu (três linhas) e depois em "Adicionar página a" → "Tela inicial".';
+    }else if(/android/i.test(ua)){
+      text.textContent='No Android com Chrome: toque no menu (três pontos) e depois em "Instalar app" ou "Adicionar à tela inicial".';
+    }else{
+      text.textContent='No computador com Chrome ou Edge: clique no ícone de instalar na barra de endereço, ou no menu (três pontos) → "Instalar aplicativo".';
+    }
+    panel.style.display='block';
+  });
+  document.getElementById('installClose').addEventListener('click',function(){panel.style.display='none';});
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+})();
+</script>
+</body>
+</html>
