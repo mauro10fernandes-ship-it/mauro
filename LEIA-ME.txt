@@ -1,27 +1,34 @@
 CARTÃO DIGITAL — MAURO FERNANDES
 ================================
 
-COMO PUBLICAR
+PUBLICADO EM: https://mauro-drab.vercel.app/
+
+CORREÇÃO DA FOTO (importante)
+A foto agora está embutida dentro do próprio index.html.
+Para corrigir o cartão já publicado, basta subir de novo SÓ o
+index.html (arquivo único) na Vercel. Não precisa da pasta assets
+para a foto aparecer.
+
+COMO PUBLICAR O PACOTE COMPLETO
 Descompacte o zip e suba TODOS os arquivos e a pasta assets juntos,
-na mesma estrutura, para uma hospedagem HTTPS (por exemplo, GitHub Pages).
-Não separe o index.html da pasta assets.
+na mesma estrutura, para uma hospedagem HTTPS. A pasta assets continua
+necessária para os ícones de instalação do app.
 
 ARQUIVOS
-- index.html .................. o cartão (holograma)
+- index.html .................. o cartão (holograma, foto embutida)
 - contact.vcf ................. contato para salvar no celular
 - manifest.webmanifest ........ instalação como app
 - sw.js ....................... funcionamento offline / instalação
-- assets/mauro.png ............ sua foto recortada
+- assets/mauro.png ............ sua foto recortada (reserva)
 - assets/icon-192.png ......... ícone do app
 - assets/icon-512.png ......... ícone do app
 - assets/apple-touch-icon.png . ícone do iPhone
-- qr-whatsapp-temporario.png .. QR Code TEMPORÁRIO (ver abaixo)
+- qr-cartao.png ............... QR Code definitivo do cartão
 
-QR CODE — IMPORTANTE
-O QR Code incluído aponta, por enquanto, para o seu WhatsApp
-(https://wa.me/5561984133178). Depois de publicar o cartão, me mande
-o endereço do cartão publicado que eu gero um QR Code novo apontando
-para o cartão em si. Aí é esse QR novo que você imprime e compartilha.
+QR CODE
+O qr-cartao.png aponta para o cartão publicado:
+https://mauro-drab.vercel.app/
+É esse QR que você imprime e compartilha.
 
 FACEBOOK
 O ícone do Facebook aponta para facebook.com/maurofernandesbatista.

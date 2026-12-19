@@ -1,4 +1,4 @@
-const CACHE = 'mauro-fernandes-cartao-v1';
+const CACHE = 'mauro-fernandes-cartao-v3';
 const ASSETS = [
   './',
   'index.html',
